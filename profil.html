@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Saya</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f8ff;
+    color: #26364a;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid #dce9f8;
+}
+
+.navbar h2 {
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #244c78;
+}
+
+.navbar h2 span {
+    color: #55aaff;
+}
+
+.navbar p {
+    color: #7792ae;
+    font-size: 13px;
+}
+
+/* PROFILE */
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.photo {
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 8px 30px #a8c9e966;
+    margin-bottom: 25px;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.profile-info {
+    max-width: 650px;
+}
+
+.subtitle {
+    color: #4199e9;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.profile-info h1 {
+    font-size: 34px;
+    color: #244c78;
+    margin-bottom: 12px;
+}
+
+.profile-info h3 {
+    color: #58a9ee;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #71849a;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    background: #62b4f5;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #328fdf;
+}
+
+/* CONTENT */
+
+.content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding-bottom: 60px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0edfa;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #b9d5ed30;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #a8c9e955;
+}
+
+.card h2 {
+    font-size: 19px;
+    color: #315c85;
+}
+
+.line {
+    width: 45px;
+    height: 3px;
+    background: #65b7f5;
+    margin: 15px 0 20px;
+}
+
+.card p {
+    color: #71849a;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.card b {
+    color: #315c85;
+}
+
+/* SKILL BAR */
+
+.progress {
+    height: 6px;
+    background: #e4effa;
+    border-radius: 10px;
+    margin: 5px 0 15px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #65b7f5;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 0;
+    border-top: 1px solid #dce9f8;
+    color: #829bb4;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 20px 0;
+    }
+
+    .navbar h2 {
+        font-size: 18px;
+    }
+
+    .profile {
+        padding: 45px 0;
+    }
+
+    .photo {
+        width: 175px;
+        height: 175px;
+    }
+
+    .profile-info h1 {
+        font-size: 27px;
+    }
+
+    .profile-info h3 {
+        font-size: 14px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2>MY PROFILE<span>.</span></h2>
+        <p>Student Portfolio</p>
+    </nav>
+
+    <!-- PROFILE -->
+    <section class="profile">
+
+        <div class="photo">
+            <img src="fto.png" alt="Foto Profil Pelajar">
+        </div>
+
+        <div class="profile-info">
+
+            <p class="subtitle">STUDENT PROFILE</p>
+
+            <h1>Ahmad Rafa Pratama</h1>
+
+            <p class="description">
+                HALLO EVERYONE...
+            <br>
+                Saya adalah seorang pelajar yang memiliki
+                ketertarikan dalam dunia teknologi, pemrograman,
+                jaringan dan pengembangan website. Saya terus belajar
+                untuk meningkatkan kemampuan dan pengalaman.
+            </p>
+
+            <a href="#biodata" class="btn">Lihat Profil</a>
+
+        </div>
+
+    </section>
+
+    <!-- CONTENT -->
+    <section class="content" id="biodata">
+
+        <div class="card">
+            <h2>Biodata</h2>
+            <div class="line"></div>
+
+            <p><b>Nama</b> : Ahmad Rafa Pratama</p>
+            <p><b>Status</b> : Pelajar</p>
+            <p><b>Sekolah</b> : SMK YAPPI Wonosari</p>
+            <p><b>Jurusan</b> : Rekayasa Perangkat Lunak</p>
+        </div>
+
+        <div class="card">
+            <h2>Keahlian</h2>
+            <div class="line"></div>
+
+            <p>HTML & CSS & JS</p>
+            <div class="progress">
+                <span style="width:60%"></span>
+            </div>
+
+            <p>Web Design</p>
+            <div class="progress">
+                <span style="width:35%"></span>
+            </div>
+
+            <p>Python</p>
+            <div class="progress">
+                <span style="width:25%"></span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Minat & Tujuan</h2>
+            <div class="line"></div>
+          
+            <p>• Software Engineering</p>
+            <p>• Teknologi dan Jaringan</p>
+            <p>• Bekerja di PT teknologi tujuh digital 7 tech</p>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p> Ahmad Rafa Pratama | TI</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
