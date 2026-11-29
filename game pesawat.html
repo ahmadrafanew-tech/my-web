@@ -129,6 +129,67 @@ button:active {
         margin: 10px 0 15px;
     }
 }
+
+
+.music-panel {
+    width: 100%;
+    max-width: 320px;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #66fcf1;
+    border-radius: 12px;
+    background: rgba(20, 30, 40, 0.9);
+}
+
+.music-panel h3 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.track {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    margin-bottom: 6px;
+    border: 1px solid #345;
+    border-radius: 7px;
+    color: white;
+    font-size: 12px;
+}
+
+.track.selected {
+    border-color: #66fcf1;
+    background: #142d40;
+}
+
+.preview-btn,
+#mute-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.audio-settings {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+#volume {
+    flex: 1;
+    min-width: 40px;
+}
+
+#selected-info {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #c5c6c7;
+}
+
+  
 </style>
 </head>
 
@@ -158,6 +219,47 @@ button:active {
         Kalah=culun
     </p>
 
+
+<div class="music-panel">
+    <h3>♫ PILIH MUSIK ANDA</h3>
+
+    <div class="track selected" data-track="0">
+        <span>Bertaut Nadin</span>
+        <button class="preview-btn">▶</button>
+    </div>
+
+    <div class="track" data-track="1">
+        <span>Laskar Pelangi</span>
+        <button class="preview-btn">▶</button>
+    </div>
+
+    <div class="track" data-track="2">
+        <span>Sambutlah</span>
+        <button class="preview-btn">▶</button>
+    </div>
+
+    <div class="track" data-track="3">
+        <span>Tarot</span>
+        <button class="preview-btn">▶</button>
+    </div>
+
+    <div class="track" data-track="4">
+        <span>Terimakasih</span>
+        <button class="preview-btn">▶</button>
+    </div>
+
+    <div class="audio-settings">
+        <label>Volume</label>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5">
+        <button id="mute-btn">Mute</button>
+    </div>
+
+    <p id="selected-info">Musik: Neon Pulse</p>
+</div>
+
+<audio id="gameMusic" loop></audio>
+
+  
     <button id="start-btn">STAR LET'S GO</button>
 
 </div>
@@ -179,6 +281,134 @@ const startBtn = document.getElementById("start-btn");
 const titleEl = document.getElementById("title");
 const descEl = document.getElementById("desc");
 
+
+// =================================
+// MUSIC SYSTEM
+// =================================
+
+const music = document.getElementById("gameMusic");
+const volumeInput = document.getElementById("volume");
+const muteButton = document.getElementById("mute-btn");
+
+const musicTracks = document.querySelectorAll(".track");
+const previewButtons = document.querySelectorAll(".preview-btn");
+
+const musicFiles = [
+    "music1.mp3",
+    "music2.mp3",
+    "music3.mp3",
+    "music4.mp3",
+    "music.mp3"
+];
+
+const musicNames = [
+    "Bertaut",
+    "Laskar Pelangi",
+    "Sambutlah The jeblogs",
+    "Tarot",
+    "Terimakasih The jeblogs"
+];
+
+let selectedMusic = 0;
+let isMuted = false;
+let isMusicPlaying = false;
+
+  /** @param {number} index */
+function selectMusic(index) {
+    if (index < 0 || index >= musicFiles.length) return;
+
+    selectedMusic = index;
+
+    music.pause();
+    music.currentTime = 0;
+
+    musicTracks.forEach((track, i) => {
+        track.classList.toggle("selected", i === index);
+    });
+
+    previewButtons.forEach(button => {
+        button.textContent = "▶";
+    });
+
+    document.getElementById("selected-info").textContent =
+        "Musik: " + musicNames[index];
+}
+
+/** @param {number} index */
+async function previewMusic(index) {
+    if (isMusicPlaying) return;
+
+    if (selectedMusic === index && !music.paused) {
+        music.pause();
+        previewButtons[index].textContent = "▶";
+        return;
+    }
+
+    selectMusic(index);
+
+    music.src = musicFiles[index];
+    music.volume = Number(volumeInput.value);
+    music.muted = isMuted;
+
+    try {
+        await music.play();
+        previewButtons[index].textContent = "Ⅱ";
+    } catch (error) {
+        console.log("Musik gagal diputar:", error);
+    }
+}
+
+musicTracks.forEach((track, index) => {
+    track.addEventListener("click", event => {
+        if (
+            event.target instanceof Element &&
+            event.target.closest(".preview-btn")
+        ) return;
+
+        selectMusic(index);
+    });
+});
+
+previewButtons.forEach((button, index) => {
+    button.addEventListener("click", event => {
+        event.stopPropagation();
+        previewMusic(index);
+    });
+});
+
+volumeInput.addEventListener("input", () => {
+    music.volume = Number(volumeInput.value);
+});
+
+muteButton.addEventListener("click", () => {
+    isMuted = !isMuted;
+    music.muted = isMuted;
+    muteButton.textContent = isMuted ? "Unmute" : "Mute";
+});
+
+async function playGameMusic() {
+    music.pause();
+    music.src = musicFiles[selectedMusic];
+    music.volume = Number(volumeInput.value);
+    music.muted = isMuted;
+
+    try {
+        await music.play();
+        isMusicPlaying = true;
+    } catch (error) {
+        console.log("Musik gagal diputar:", error);
+    }
+}
+
+function stopGameMusic() {
+    music.pause();
+    music.currentTime = 0;
+    isMusicPlaying = false;
+}
+
+selectMusic(0);
+
+  
 // =================================
 // GAME VARIABLES
 // =================================
@@ -479,6 +709,7 @@ function gameOver() {
     if (!isPlaying) return;
 
     isPlaying = false;
+    stopGameMusic();
 
     cancelAnimationFrame(animationId);
 
@@ -687,6 +918,7 @@ function startGame() {
     menu.style.display = "none";
 
     isPlaying = true;
+    playGameMusic();
 
     ctx.fillStyle = "#0b0c10";
     ctx.fillRect(0, 0, width, height);
